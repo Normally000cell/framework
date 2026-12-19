@@ -1,0 +1,5 @@
+Sources/
+workspace/
+*.exe
+.DS_Store
+.obsidian/workspace*.json

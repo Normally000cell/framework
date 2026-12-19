@@ -1,0 +1,19 @@
+vault: "C:/Project Sky/Reborn Canvas"
+model:
+  provider: ollama
+  base_url: "http://localhost:11434/v1"
+  model: "qwen3:4b"
+  api_key_env: ""
+rules:
+  language: en
+  callout_must_be_english: true
+  comment_one_way: true
+  max_jump_per_topic: 1
+  max_expand_per_topic: 3
+  unread_is_not_debt: true
+paths:
+  notes: "Notes"
+  comments: "Comments"
+  sources: "Sources"
+  meta: "Meta"
+  reading: "Reading/books.csv"
