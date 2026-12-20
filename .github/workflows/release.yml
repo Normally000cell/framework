@@ -1,0 +1,23 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - name: Build Windows exe
+        run: |
+          mkdir -p dist
+          GOOS=windows GOARCH=amd64 go build -o dist/reborn.exe reborn.go
+      - name: Assemble release
+        run: |
+          cp reborn.ps1 reborn.yaml SKILLS.md README.md LICENSE dist/
+          cd dist && zip -r reborn-windows.zip *
+      - uses: softprops/action-gh-release@v1
+        with:
+          files: dist/reborn-windows.zip
